@@ -3933,6 +3933,7 @@ function StewardsPage() {
             <p>{spanish ? "Conversaciones con Stewards de COIREA sobre cómo acompañan a las organizaciones y lo que han aprendido en el camino." : "Conversations with COIREA Stewards about how they accompany organizations and what they have learned along the way."}</p>
             <div className="stewards-podcast-episodes">
               {podcastEpisodes.map((post, index) => {
+                if (index === 0) return null;
                 const photo = extractFirstImage(post.body_content);
                 const guest = post.title.includes(": ") ? post.title.split(": ").slice(1).join(": ") : post.title;
                 return (
