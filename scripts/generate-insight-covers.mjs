@@ -36,6 +36,7 @@ const covers = [
   ["agentes-juan-carlos", "Transition agents", "human"],
   ["feedback-loops", "Feedback loops", "signal"],
   ["agentes-gabriela-alarcon", "Transition agents", "human"],
+  ["agentes-fran-mayanes", "Transition agents", "human"],
 ];
 
 const palettes = [
