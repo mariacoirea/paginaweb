@@ -24,6 +24,7 @@ const routeToFile = {
   "/conversation": "es-conversation.html",
   "/insights": "es-insights.html",
   "/stewards": "es-stewards.html",
+  "/stewards/academia": "es-stewards-academia.html",
   "/insights/what-is-a-people-operating-system": "es-insights-what-is-a-people-operating-system.html",
 };
 

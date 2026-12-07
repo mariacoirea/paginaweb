@@ -1520,6 +1520,11 @@ const seoByRoute = {
     description:
       "Meet the certified COIREA Stewards who accompany organizations in their own country, or apply to join the Steward network.",
   },
+  "/stewards/academia": {
+    title: "COIREA Academy - Steward Training",
+    description:
+      "Learn to accompany living organizations with the COIREA framework, platform and community. Cohort 2 starts February 2, 2027. Apply now.",
+  },
   "/conversation": {
     title: "Talk to a Steward - COIREA",
     description:
@@ -1552,6 +1557,11 @@ const spanishSeoByRoute = {
     title: "Stewards - COIREA",
     description:
       "Conoce a los Stewards certificados de COIREA que acompañan a organizaciones en su país, o postula a la red Steward.",
+  },
+  "/stewards/academia": {
+    title: "COIREA Academia - Formación Steward",
+    description:
+      "Aprende a acompañar organizaciones vivas con el marco, la plataforma y la comunidad COIREA. La Cohorte 2 comienza el 2 de febrero de 2027. Postula aquí.",
   },
   "/conversation": {
     title: "Habla con un Steward - COIREA",
@@ -2049,7 +2059,7 @@ function StewardsSection() {
             <a className="button button--primary" href={localizedPath("/stewards", spanish)}>
               {spanish ? "Conoce a los Stewards" : "Meet the Stewards"} <ArrowRight size={17} />
             </a>
-            <a className="button button--light" href={`${localizedPath("/stewards", spanish)}#postula`}>
+            <a className="button button--light" href={localizedPath("/stewards/academia", spanish)}>
               {spanish ? "Quiero ser Steward" : "Become a Steward"}
             </a>
           </div>
@@ -3698,10 +3708,8 @@ function AboutContact() {
 
 // Datos que faltan confirmar en la página Stewards: reemplaza los textos entre corchetes.
 const stewardPagePending = {
-  nextCertificationEs: "22 de enero de 2027",
-  nextCertificationEn: "January 22, 2027",
-  certificationFormatEs: "[Duración y formato]",
-  certificationFormatEn: "[Length and format]",
+  nextCertificationEs: "2 de febrero de 2027",
+  nextCertificationEn: "February 2, 2027",
 };
 
 // Cuando los Stewards terminen su certificación y tengas foto y descripción de cada uno,
@@ -3882,37 +3890,11 @@ function StewardsPage() {
   const podcastEpisodes = useMemo(() => localizedPosts(posts, spanish)
     .filter((post) => post.cluster === "COIREA Voices")
     .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()), [posts, spanish]);
-  const benefits = spanish
-    ? [
-        ["El marco", "Cinco pilares y las fases SOIL, GROW y FLOURISH, con guías para cada sesión."],
-        ["La plataforma", "Diagnóstico, dashboard e informes listos para entregar, con GiA."],
-        ["Organizaciones", "Apareces en este directorio y COIREA te conecta con organizaciones de tu país."],
-        ["Comunidad", "Encuentros, comunidades de práctica y retiros con Stewards de otros países."],
-        ["Libertad", "Defines tus horarios, tus clientes y los talleres que sumas."],
-      ]
-    : [
-        ["The framework", "Five pillars and the SOIL, GROW and FLOURISH phases, with guides for every session."],
-        ["The platform", "Diagnostic, dashboard and ready-to-deliver reports, with GiA."],
-        ["Organizations", "You appear in this directory and COIREA connects you with organizations in your country."],
-        ["Community", "Gatherings, communities of practice and retreats with Stewards from other countries."],
-        ["Freedom", "You set your schedule, your clients and the workshops you add."],
-      ];
-  const steps = spanish
-    ? [
-        ["Postula.", "Cuéntanos tu experiencia, leemos cada postulación."],
-        ["Te certificas.", `Curso de certificación COIREA. ${stewardPagePending.certificationFormatEs}`],
-        ["Entras al directorio.", "Trabajas con tu propia red de contactos y COIREA también puede recomendarte otras organizaciones."],
-        ["Creces en comunidad.", "Los Stewards con más experiencia acompañan a los nuevos."],
-      ]
-    : [
-        ["Apply.", "Tell us about your experience; we read every application."],
-        ["Get certified.", `COIREA certification course. ${stewardPagePending.certificationFormatEn}`],
-        ["Join the directory.", "You work with your own network, and COIREA can also recommend other organizations to you."],
-        ["Grow in community.", "More experienced Stewards accompany new ones."],
-      ];
+  const academiaHref = localizedPath("/stewards/academia", spanish);
 
   return (
     <main className="stewards-v2">
+      <StewardsSubnav active="red" />
       <section className="stewards-hero">
         <div className="stewards-hero-image" aria-hidden="true" />
         <div className="stewards-hero-inner">
@@ -3924,7 +3906,7 @@ function StewardsPage() {
               : "Stewards are certified in the COIREA framework and work with organizations in their own country. Find your Steward or join the network."}</p>
             <div className="hero-actions">
               <a className="button button--primary" href="#directorio">{spanish ? "Encuentra un Steward" : "Find a Steward"} <ArrowRight size={17} /></a>
-              <a className="button button--light" href="#postula">{spanish ? "Quiero ser Steward" : "Become a Steward"}</a>
+              <a className="button button--light" href={academiaHref}>{spanish ? "Quiero ser Steward" : "Become a Steward"}</a>
             </div>
           </Reveal>
           <Reveal className="stewards-podcast" delay={0.1}>
@@ -4030,62 +4012,18 @@ function StewardsPage() {
             <span>María José Figueroa · {spanish ? "Fundadora de COIREA" : "Founder of COIREA"}</span>
           </Reveal>
         </div>
-        <small className="stewards-join-label">{spanish ? "Qué recibes" : "What you get"}</small>
-        <div className="stewards-benefits">
-          {benefits.map(([title, text], index) => (
-            <Reveal className="stewards-benefit" delay={index * 0.05} key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </Reveal>
-          ))}
-        </div>
-        <div className="stewards-join-bottom">
-          <Reveal className="stewards-earnings stewards-profile">
-            <small>{spanish ? "A quién buscamos" : "Who we are looking for"}</small>
-            <h3>{spanish ? "Personas que ya acompañan organizaciones y quieren hacerlo con un sistema." : "People who already accompany organizations and want to do it with a system."}</h3>
-            <ul>
-              {(spanish
-                ? ["Experiencia real dentro de organizaciones: empresas, sector público u ONG.", "Un camino propio de desarrollo personal.", "Ganas de trabajar de forma independiente.", "Afinidad con estas miradas:"]
-                : ["Real experience inside organizations: companies, public sector or NGOs.", "Your own path of personal development.", "A desire to work independently.", "Affinity with these perspectives:"]
-              ).map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <div className="stewards-profile-tags">
-              {(spanish
-                ? ["Pensamiento sistémico", "Liderazgo consciente", "Regeneración organizacional"]
-                : ["Systems thinking", "Conscious leadership", "Organizational regeneration"]
-              ).map((tag) => <span key={tag}>{tag}</span>)}
-            </div>
-          </Reveal>
-          <Reveal className="stewards-steps" delay={0.08}>
-            <small>{spanish ? "Cómo te sumas" : "How to join"}</small>
-            <ol>
-              {steps.map(([lead, text], index) => (
-                <li key={lead}><b>0{index + 1}</b><span><strong>{lead}</strong> {text}</span></li>
-              ))}
-            </ol>
-            <a className="button button--light" href="#postula">{spanish ? "Quiero postular" : "I want to apply"} <ArrowRight size={16} /></a>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="closing-contact stewards-apply section" id="postula">
-        <div className="closing-image" aria-hidden="true" />
-        <Reveal className="closing-contact-copy">
-          <span className="eyebrow">{spanish ? `Próxima formación · ${stewardPagePending.nextCertificationEs}` : `Next training · ${stewardPagePending.nextCertificationEn}`}</span>
-          <h2>{spanish ? "Postula a la red Steward." : "Apply to the Steward network."}</h2>
-          <p>{spanish ? "Te respondemos personalmente para conversar sobre el calce." : "We reply personally to talk about fit."}</p>
-          <div className="stewards-apply-next">
-            <small>{spanish ? "Qué pasa después" : "What happens next"}</small>
-            <ol>
-              {(spanish
-                ? ["Leemos tu postulación con calma.", "Te invitamos a una conversación para conocernos y ver el calce.", `Si hay calce, te sumas a la formación del ${stewardPagePending.nextCertificationEs}.`]
-                : ["We read your application carefully.", "We invite you to a conversation to get to know each other and see the fit.", `If there is a fit, you join the ${stewardPagePending.nextCertificationEn} training.`]
-              ).map((item, index) => <li key={item}><b>0{index + 1}</b>{item}</li>)}
-            </ol>
+        <Reveal className="stewards-academia-teaser">
+          <div>
+            <small>{spanish ? "COIREA Academia · Cohorte 2" : "COIREA Academy · Cohort 2"}</small>
+            <h3>{spanish ? "La formación Steward comienza el " : "Steward training starts "}{spanish ? academiaInfo.startEs : academiaInfo.startEn}.</h3>
+            <p>{spanish
+              ? "Tres meses de formación en vivo, 11 semanas en 7 bloques y práctica en una organización real. Todo el detalle del programa y la postulación está en Academia."
+              : "Three months of live training, 11 weeks in 7 blocks and practice in a real organization. The full program and application are on the Academy page."}</p>
           </div>
-        </Reveal>
-        <Reveal className="closing-contact-form" delay={0.1}>
-          <StewardApplicationForm />
+          <div className="stewards-academia-actions">
+            <a className="button academia-button--clay" href={academiaHref}>{spanish ? "Conoce la formación" : "See the training"} <ArrowRight size={16} /></a>
+            <a className="button academia-button--ghost" href={`${academiaHref}#postula`}>{spanish ? "Postular" : "Apply"}</a>
+          </div>
         </Reveal>
       </section>
 
@@ -4113,7 +4051,529 @@ function StewardsPage() {
         </div>
         <Reveal className="stewards-partners-cta">
           <p>{spanish ? "¿Tu consultora quiere llevar COIREA a su sector?" : "Does your consultancy want to bring COIREA to its sector?"}</p>
-          <a className="button button--light" href="#postula">{spanish ? "Postula aquí" : "Apply here"} <ArrowRight size={16} /></a>
+          <a className="button button--light" href={`mailto:${academiaInfo.contactEmail}?subject=${encodeURIComponent(spanish ? "Consultora aliada COIREA" : "COIREA partner consultancy")}`}>{spanish ? "Escríbenos" : "Write to us"} <ArrowRight size={16} /></a>
+        </Reveal>
+      </section>
+    </main>
+  );
+}
+
+// Pestañas internas de Stewards (La red Steward · Academia · Consultoras aliadas · Postular).
+function StewardsSubnav({ active }) {
+  const spanish = isSpanishPath();
+  const stewards = localizedPath("/stewards", spanish);
+  const academia = localizedPath("/stewards/academia", spanish);
+  const tabs = [
+    ["red", spanish ? "La red Steward" : "The Steward network", stewards],
+    ["academia", spanish ? "Academia" : "Academy", academia],
+    ["consultoras", spanish ? "Consultoras aliadas" : "Partner consultancies", `${stewards}#consultoras`],
+    ["postular", spanish ? "Postular" : "Apply", `${academia}#postula`],
+  ];
+  return (
+    <nav className="stewards-subnav" aria-label={spanish ? "Secciones de Stewards" : "Stewards sections"}>
+      <div className="stewards-subnav-tabs">
+        {tabs.map(([key, label, href]) => (
+          <a key={key} href={href} className={active === key ? "is-active" : ""} aria-current={active === key ? "page" : undefined}>{label}</a>
+        ))}
+      </div>
+      <a className="stewards-subnav-note" href={`${academia}#postula`}>
+        <span>{spanish ? `Formación Steward · Cohorte 2 · Comienza el ${academiaInfo.startEs}` : `Steward training · Cohort 2 · Starts ${academiaInfo.startEn}`}</span>
+        <strong>{spanish ? "Postular" : "Apply"} <ArrowRight size={13} /></strong>
+      </a>
+    </nav>
+  );
+}
+
+// Datos de la formación Steward (COIREA Academia). Reemplaza los textos entre corchetes cuando los tengas.
+const academiaInfo = {
+  startEs: "2 de febrero de 2027",
+  startEn: "February 2, 2027",
+  closeEs: "[FECHA DE CIERRE]",
+  closeEn: "[CLOSING DATE]",
+  conversationLengthEs: "[DURACIÓN]",
+  conversationLengthEn: "[LENGTH]",
+  contactEmail: "maria@coirea.com",
+};
+
+function academiaMailto(subject) {
+  return `mailto:${academiaInfo.contactEmail}?subject=${encodeURIComponent(subject)}`;
+}
+
+const academiaCopy = {
+  es: {
+    heroEyebrow: "COIREA Academia · Cohorte 2",
+    heroTitle: ["Formación ", "Steward", " COIREA"],
+    heroText: "Aprende a acompañar organizaciones vivas en su camino SOIL · GROW · FLOURISH, con profundidad interior, marcos sistémicos y la plataforma COIREA. Aprendes aplicándolo en una organización real.",
+    heroApply: "Postular a la Cohorte 2",
+    heroTalk: "Agendar conversación de resonancia",
+    talkSubject: "Conversación de resonancia · Formación Steward",
+    factsLabel: "En pocas palabras",
+    facts: [["2 feb", "2027 · inicio"], ["3 meses", "de formación en vivo"], ["11 semanas", "7 bloques, un solo arco"], ["Español", "online, en vivo"]],
+    factsNote: `Postulaciones abiertas hasta el ${academiaInfo.closeEs}`,
+    introTitle: ["COIREA Academia forma a quienes acompañan organizaciones con ", "marco, plataforma y comunidad", "."],
+    introLabel: "Es para ti si sientes que:",
+    intro: [
+      "Las herramientas sueltas ya no alcanzan. Las organizaciones no colapsan por falta de estrategia: colapsan cuando el sistema pierde coherencia.",
+      "Hay una forma más viva de acompañar, y quieres convertirla en un oficio, sin dejar de lado tu propio trabajo interior.",
+    ],
+    pathsEyebrow: "Encuentra tu camino",
+    pathsTitle: "Hay un lugar para ti, estés donde estés",
+    pathsText: "De la comunidad abierta a la certificación Steward. Elige lo que calza con tu momento.",
+    paths: [
+      { label: "Estoy empezando", title: "Comunidad COIREA", meta: "Gratis · encuentros mensuales", text: "Contenido, charlas y workshops abiertos para explorar el marco COIREA y conocer a quienes ya lo practican.", cta: "Únete a la comunidad", href: academiaMailto("Quiero unirme a la comunidad COIREA") },
+      { label: "Quiero acompañar organizaciones", title: "Formación Steward", meta: `Cohorte 2 · desde el ${academiaInfo.startEs}`, text: "Tres meses de formación en vivo y práctica en una organización real. Marco, plataforma y proceso vivencial.", cta: "Ver cómo postular", href: "#como-postular", featured: true },
+      { label: "Quiero vivirlo en presencia", title: "Retiro presencial", meta: "Segundo semestre de 2027", text: "El trabajo interior propio y la conexión con la comunidad, fuera de la pantalla. Se inscribe aparte del curso.", cta: "Avísame cuando abra", href: academiaMailto("Avísenme cuando abra el retiro presencial COIREA") },
+    ],
+    whoEyebrow: "Para quién es la formación",
+    whoTitle: "Practitioners en camino regenerativo propio",
+    who: [
+      "Consultores y coaches organizacionales que quieren un sistema completo, no herramientas sueltas.",
+      "Facilitadores con práctica interior que buscan traducirla a estructura y negocio.",
+      "Líderes y fractional COOs que acompañan equipos en crecimiento.",
+      "Practitioners regenerativos que quieren aterrizar su vocación en un oficio con plataforma, marco y comunidad.",
+      "Consultores y pensadores sistémicos que quieren contribuir a transformar los sistemas organizacionales.",
+    ],
+    expectTitle: "Lo que se espera de ti",
+    expect: [
+      ["", "Disposición al trabajo interior, no solo al aprendizaje conceptual."],
+      ["Una organización real", " donde aplicar el SOIL."],
+      ["", "Compromiso con la cadencia semanal y tu dúo de práctica."],
+      ["", "Resonancia con la pregunta: ¿quién soy cuando acompaño?"],
+    ],
+    stepsEyebrow: "Cómo postular",
+    stepsTitle: "Cuatro pasos hasta el 2 de febrero",
+    stepsText: "Leemos cada postulación y respondemos personalmente.",
+    steps: [
+      ["Envía tu postulación", "Un formulario corto: tu experiencia acompañando organizaciones y por qué COIREA.", "5 minutos"],
+      ["Conversación de resonancia", "Exploramos el calce, tus intenciones, y revisamos la organización real donde aplicarás el SOIL.", `Online · ${academiaInfo.conversationLengthEs}`],
+      ["Confirma tu cupo", "Si hay calce, te enviamos los detalles para inscribirte y tu asignación a un dúo de práctica.", `Hasta el ${academiaInfo.closeEs}`],
+      ["Comienza la formación", "Te sumas a la Cohorte 2, con acceso a la plataforma COIREA desde tu primera semana.", academiaInfo.startEs],
+    ],
+    stepsCta: "Quiero postular",
+    stepsQuestion: "¿Dudas antes de postular? Escríbele directo a María José:",
+    formatEyebrow: "El formato",
+    formatTitle: ["Tres meses de formación, ", "seis de práctica"],
+    formatText: "Learning by doing: aprendes aplicando COIREA en una organización real.",
+    format: [
+      ["Meses 1 a 3", "Formación", "Una sesión teórica de 2 horas cada semana y una sesión viva de 1 hora cada 3 semanas."],
+      ["3 meses abierto", "SOIL en tu organización", "Aplicas al menos el SOIL en una organización real. Queda abierto 3 meses más para que lo completes sin costo."],
+      ["3 meses después", "Comunidad de práctica", "Círculos de calibración y consulta de casos cada 2 semanas. Dejas de trabajar solo."],
+    ],
+    formatBand: [
+      ["Meditación guiada · cada 2 semanas.", " Con una experta certificada en mindfulness, para sostener tu práctica interior mientras acompañas a otros."],
+      ["Sesiones vivas · cada 3 semanas.", " 1 hora en vivo. Llegamos sin agenda para ver qué está vivo."],
+    ],
+    programEyebrow: "El programa · 7 bloques",
+    programTitle: ["11 semanas", ", un solo arco"],
+    program: [
+      ["S1–2", "Raíces", "Por qué regeneración · sensing, leer el sistema y el eje de profundidad."],
+      ["S3–5", "El OS: journey y norte", "SOIL, OVI y onboarding · pilares Visión y Estrategia, proyectos de 90 días."],
+      ["S6", "El OS: poder y estructura", "Pilar Liderazgo: roles, gobernanza, Mapa Evolutivo y Distribución de Tareas."],
+      ["S7", "El OS: vitalidad", "Pilar Bienestar: sistemas nerviosos, ventana de tolerancia, capacidad real."],
+      ["S8", "El OS: relación", "Pilar Colaboración: confianza, acuerdos de equipo y conflicto."],
+      ["S9", "Resiliencia organizacional", "Profundidad: afrontar, adaptarse y transformarse frente al cambio."],
+      ["S10–11", "Agentes de transición", "Ser Steward: los pilares en la práctica · cómo comunicar y ofrecer COIREA."],
+    ],
+    programNote: "Cada semana: sesión en vivo · práctica con tu caso real · lectura · soporte en la plataforma.",
+    quote: "“No puedes acompañar a una organización a una profundidad que no has visitado tú mismo.”",
+    quoteText: "Por eso la formación une marcos sistémicos y plataforma con meditación, sesiones vivas y comunidad. Tu transformación interior y el impacto en las organizaciones crecen juntos.",
+    getEyebrow: "Al certificarte",
+    getTitle: ["Lo que ", "recibes"],
+    getText: "Marco, herramientas y comunidad son la base. Los clientes son el diferencial.",
+    get: [
+      ["El marco completo", "Marco COIREA y marcos sistémicos: cinco pilares, arco de trabajo y workshops recomendados."],
+      ["Plataforma y GiA", "Diagnóstico, dashboard e informes para leer causas sistémicas, no solo síntomas."],
+      ["Marca y certificación", "Legitimidad frente a clientes nuevos. Te evalúan tus pares, no COIREA sola."],
+      ["Clientes", "Presencia en el directorio y organizaciones que COIREA te recomienda. Estamos construyendo este sistema de forma orgánica."],
+      ["Comunidad de práctica", "Círculos de calibración y consulta de casos con otros Stewards."],
+      ["Comunidad COIREA", "Acceso a personas como tú y a encuentros mensuales."],
+    ],
+    getBandLabel: "Capa energética",
+    getBandTitle: "Un curso sostenido también desde el campo",
+    getBand: [
+      ["Clases de meditación", " con una experta certificada en mindfulness, cada 2 semanas."],
+      ["Sesiones vivas:", " llegamos sin agenda para ver qué está vivo, cada 3 semanas."],
+    ],
+    voicesEyebrow: "Lo que dicen los Stewards",
+    voicesTitle: "Voces de la cohorte fundacional",
+    voices: [
+      ["Gabriela Alarcón", "La formación de Steward en COIREA ha sido una experiencia profundamente enriquecedora. Más allá de conocer y dominar una plataforma innovadora, me permitió llevar la teoría sobre regeneración y pensamiento sistémico a la práctica directa en empresas reales. Su mayor diferencial es cómo articula la inteligencia artificial, el criterio y la interpretación humana, y la inteligencia del propio sistema organizacional."],
+      ["Ivonne Zucco", "Antes de conocer COIREA, venía de una estructura tradicional de gestión de personas. La formación me abrió los ojos a una perspectiva completamente distinta: una manera más orgánica y adaptable de trabajar, en la que los recursos y la estrategia están alineados con las personas."],
+    ],
+    voiceRole: "Steward · cohorte fundacional",
+    voicesPodcast: "Escucha Agentes de transición, el podcast con nuestros Stewards",
+    faqEyebrow: "Preguntas frecuentes",
+    faqTitle: "Antes de postular",
+    faqs: [
+      ["¿Necesito tener una organización para postular?", "Sí. Aplicas al menos el SOIL en una organización real durante la formación. Lo conversamos en la conversación de resonancia."],
+      ["¿Cuánto tiempo a la semana requiere?", "Una sesión teórica de 2 horas cada semana, más el tiempo de práctica en tu organización. Cada 2 semanas hay meditación guiada y cada 3 semanas una sesión viva de 1 hora."],
+      ["¿Cómo me certifico?", "Completas los 7 bloques y aplicas el SOIL en tu organización real. La certificación la evalúan tus pares junto a COIREA."],
+      ["¿El retiro presencial está incluido?", "No. El retiro presencial es una experiencia aparte, planificada para el segundo semestre de 2027. Puedes pedir que te avisemos cuando abra."],
+      ["¿Qué pasa si no puedo en esta cohorte?", "Postula igual o escríbenos: te avisamos cuando abra la próxima cohorte y puedes sumarte a la comunidad COIREA mientras tanto."],
+    ],
+    applyEyebrow: `Cohorte 2 · Inicio ${academiaInfo.startEs}`,
+    applyTitle: "Postula a la formación Steward.",
+    applyText: "Te respondemos personalmente para agendar la conversación de resonancia.",
+    ctaEyebrow: `Cohorte 2 · Inicio ${academiaInfo.startEs}`,
+    ctaTitle: "¿Quieres saber más? Agenda una llamada.",
+    ctaText: "El primer paso es una conversación de resonancia.",
+    ctaTalk: "Agendar una conversación",
+    ctaApply: "Postular ahora",
+  },
+  en: {
+    heroEyebrow: "COIREA Academy · Cohort 2",
+    heroTitle: ["COIREA ", "Steward", " Training"],
+    heroText: "Learn to accompany living organizations along their SOIL · GROW · FLOURISH path, with inner depth, systemic frameworks and the COIREA platform. You learn by applying it in a real organization.",
+    heroApply: "Apply to Cohort 2",
+    heroTalk: "Book a resonance conversation",
+    talkSubject: "Resonance conversation · Steward training",
+    factsLabel: "At a glance",
+    facts: [["Feb 2", "2027 · start"], ["3 months", "of live training"], ["11 weeks", "7 blocks, one arc"], ["Spanish", "online, live"]],
+    factsNote: `Applications open until ${academiaInfo.closeEn}`,
+    introTitle: ["COIREA Academy trains people who accompany organizations with ", "a framework, a platform and a community", "."],
+    introLabel: "It's for you if you feel that:",
+    intro: [
+      "Loose tools are no longer enough. Organizations don't collapse for lack of strategy: they collapse when the system loses coherence.",
+      "There is a more alive way to accompany, and you want to turn it into a craft without setting aside your own inner work.",
+    ],
+    pathsEyebrow: "Find your path",
+    pathsTitle: "There's a place for you, wherever you are",
+    pathsText: "From the open community to Steward certification. Choose what fits your moment.",
+    paths: [
+      { label: "I'm getting started", title: "COIREA Community", meta: "Free · monthly gatherings", text: "Open content, talks and workshops to explore the COIREA framework and meet the people who already practice it.", cta: "Join the community", href: academiaMailto("I want to join the COIREA community") },
+      { label: "I want to accompany organizations", title: "Steward Training", meta: `Cohort 2 · from ${academiaInfo.startEn}`, text: "Three months of live training and practice in a real organization. Framework, platform and experiential process.", cta: "See how to apply", href: "#como-postular", featured: true },
+      { label: "I want to live it in person", title: "In-person retreat", meta: "Second half of 2027", text: "Your own inner work and connection with the community, away from the screen. Booked separately from the course.", cta: "Let me know when it opens", href: academiaMailto("Let me know when the COIREA retreat opens") },
+    ],
+    whoEyebrow: "Who the training is for",
+    whoTitle: "Practitioners on their own regenerative path",
+    who: [
+      "Organizational consultants and coaches who want a complete system, not loose tools.",
+      "Facilitators with an inner practice who want to translate it into structure and business.",
+      "Leaders and fractional COOs who accompany growing teams.",
+      "Regenerative practitioners who want to ground their calling in a craft with a platform, a framework and a community.",
+      "Systemic consultants and thinkers who want to help transform organizational systems.",
+    ],
+    expectTitle: "What we expect from you",
+    expect: [
+      ["", "Willingness to do inner work, not only conceptual learning."],
+      ["A real organization", " where you can apply SOIL."],
+      ["", "Commitment to the weekly rhythm and your practice pair."],
+      ["", "Resonance with the question: who am I when I accompany?"],
+    ],
+    stepsEyebrow: "How to apply",
+    stepsTitle: "Four steps to February 2",
+    stepsText: "We read every application and reply personally.",
+    steps: [
+      ["Send your application", "A short form: your experience accompanying organizations and why COIREA.", "5 minutes"],
+      ["Resonance conversation", "We explore the fit, your intentions, and the real organization where you will apply SOIL.", `Online · ${academiaInfo.conversationLengthEn}`],
+      ["Confirm your spot", "If there's a fit, we send you the enrollment details and your practice pair.", `By ${academiaInfo.closeEn}`],
+      ["Start the training", "You join Cohort 2, with access to the COIREA platform from your first week.", academiaInfo.startEn],
+    ],
+    stepsCta: "I want to apply",
+    stepsQuestion: "Questions before applying? Write to María José directly:",
+    formatEyebrow: "The format",
+    formatTitle: ["Three months of training, ", "six of practice"],
+    formatText: "Learning by doing: you learn by applying COIREA in a real organization.",
+    format: [
+      ["Months 1 to 3", "Training", "A 2-hour theory session every week and a 1-hour live session every 3 weeks."],
+      ["Open for 3 months", "SOIL in your organization", "You apply at least SOIL in a real organization. It stays open 3 more months so you can complete it at no cost."],
+      ["The 3 months after", "Community of practice", "Calibration circles and case consultation every 2 weeks. You stop working alone."],
+    ],
+    formatBand: [
+      ["Guided meditation · every 2 weeks.", " With a certified mindfulness expert, to sustain your inner practice while you accompany others."],
+      ["Live sessions · every 3 weeks.", " 1 hour live. We arrive without an agenda to see what is alive."],
+    ],
+    programEyebrow: "The program · 7 blocks",
+    programTitle: ["11 weeks", ", one arc"],
+    program: [
+      ["W1–2", "Roots", "Why regeneration · sensing, reading the system and the depth axis."],
+      ["W3–5", "The OS: journey and north", "SOIL, OVI and onboarding · Vision and Strategy pillars, 90-day projects."],
+      ["W6", "The OS: power and structure", "Leadership pillar: roles, governance, Evolutionary Map and Task Distribution."],
+      ["W7", "The OS: vitality", "Well-Being pillar: nervous systems, window of tolerance, real capacity."],
+      ["W8", "The OS: relationship", "Collaboration pillar: trust, team agreements and conflict."],
+      ["W9", "Organizational resilience", "Depth: facing, adapting and transforming in the face of change."],
+      ["W10–11", "Transition agents", "Being a Steward: the pillars in practice · how to communicate and offer COIREA."],
+    ],
+    programNote: "Every week: live session · practice with your real case · reading · platform support.",
+    quote: "“You cannot accompany an organization to a depth you have not visited yourself.”",
+    quoteText: "That's why the training brings together systemic frameworks and the platform with meditation, live sessions and community. Your inner transformation and your impact on organizations grow together.",
+    getEyebrow: "When you get certified",
+    getTitle: ["What you ", "get"],
+    getText: "Framework, tools and community are the base. Clients are the differentiator.",
+    get: [
+      ["The full framework", "The COIREA framework and systemic frameworks: five pillars, a working arc and recommended workshops."],
+      ["Platform and GiA", "Diagnostic, dashboard and reports to read systemic causes, not just symptoms."],
+      ["Brand and certification", "Legitimacy with new clients. You are assessed by your peers, not by COIREA alone."],
+      ["Clients", "A place in the directory and organizations COIREA recommends to you. We are building this system organically."],
+      ["Community of practice", "Calibration circles and case consultation with other Stewards."],
+      ["COIREA Community", "Access to people like you and monthly gatherings."],
+    ],
+    getBandLabel: "Energetic layer",
+    getBandTitle: "A course sustained from the field as well",
+    getBand: [
+      ["Meditation classes", " with a certified mindfulness expert, every 2 weeks."],
+      ["Live sessions:", " we arrive without an agenda to see what is alive, every 3 weeks."],
+    ],
+    voicesEyebrow: "What Stewards say",
+    voicesTitle: "Voices from the founding cohort",
+    voices: [
+      ["Gabriela Alarcón", "The COIREA Steward training has been a deeply enriching experience. Beyond learning and mastering an innovative platform, it let me take the theory of regeneration and systems thinking into direct practice with real companies. Its greatest differentiator is how it brings together artificial intelligence, human judgment and interpretation, and the intelligence of the organizational system itself."],
+      ["Ivonne Zucco", "Before COIREA, I came from a traditional people-management structure. The training opened my eyes to a completely different perspective: a more organic and adaptable way of working, where resources and strategy are aligned with people."],
+    ],
+    voiceRole: "Steward · founding cohort",
+    voicesPodcast: "Listen to Transition Agents, the podcast with our Stewards",
+    faqEyebrow: "Frequently asked questions",
+    faqTitle: "Before you apply",
+    faqs: [
+      ["Do I need an organization to apply?", "Yes. You apply at least SOIL in a real organization during the training. We talk about it in the resonance conversation."],
+      ["How much time does it take each week?", "A 2-hour theory session every week, plus practice time in your organization. Every 2 weeks there is guided meditation and every 3 weeks a 1-hour live session."],
+      ["How do I get certified?", "You complete the 7 blocks and apply SOIL in your real organization. Certification is assessed by your peers together with COIREA."],
+      ["Is the in-person retreat included?", "No. The in-person retreat is a separate experience, planned for the second half of 2027. You can ask us to let you know when it opens."],
+      ["What if I can't join this cohort?", "Apply anyway or write to us: we'll let you know when the next cohort opens, and you can join the COIREA community in the meantime."],
+    ],
+    applyEyebrow: `Cohort 2 · Starts ${academiaInfo.startEn}`,
+    applyTitle: "Apply to the Steward training.",
+    applyText: "We reply personally to schedule the resonance conversation.",
+    ctaEyebrow: `Cohort 2 · Starts ${academiaInfo.startEn}`,
+    ctaTitle: "Want to know more? Book a call.",
+    ctaText: "The first step is a resonance conversation.",
+    ctaTalk: "Book a conversation",
+    ctaApply: "Apply now",
+  },
+};
+
+function AcademiaPage() {
+  const spanish = isSpanishPath();
+  const c = academiaCopy[spanish ? "es" : "en"];
+  const talkHref = academiaMailto(c.talkSubject);
+  const initials = (name) => name.split(" ").map((part) => part[0]).join("").slice(0, 2);
+
+  return (
+    <main className="stewards-v2 academia">
+      <StewardsSubnav active="academia" />
+
+      <section className="academia-hero">
+        <div className="academia-hero-inner">
+          <Reveal className="academia-hero-copy">
+            <span className="eyebrow">{c.heroEyebrow}</span>
+            <h1>{c.heroTitle[0]}<em>{c.heroTitle[1]}</em>{c.heroTitle[2]}</h1>
+            <p>{c.heroText}</p>
+            <div className="hero-actions">
+              <a className="button academia-button--clay" href="#postula">{c.heroApply} <ArrowRight size={17} /></a>
+              <a className="button academia-button--ghost" href={talkHref}>{c.heroTalk}</a>
+            </div>
+          </Reveal>
+          <Reveal className="academia-facts" delay={0.1}>
+            <small>{c.factsLabel}</small>
+            <div className="academia-facts-grid">
+              {c.facts.map(([value, label]) => (
+                <div key={value}><strong>{value}</strong><span>{label}</span></div>
+              ))}
+            </div>
+            <p>{c.factsNote}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="academia-intro section">
+        <Reveal>
+          <h2>{c.introTitle[0]}<em>{c.introTitle[1]}</em>{c.introTitle[2]}</h2>
+        </Reveal>
+        <Reveal className="academia-intro-points" delay={0.08}>
+          <small>{c.introLabel}</small>
+          <div>
+            {c.intro.map((text, index) => (
+              <p key={text}><b>{index + 1}</b>{text}</p>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="academia-paths section">
+        <Reveal className="academia-head">
+          <span className="eyebrow">{c.pathsEyebrow}</span>
+          <h2>{c.pathsTitle}</h2>
+          <p>{c.pathsText}</p>
+        </Reveal>
+        <div className="academia-paths-grid">
+          {c.paths.map((path, index) => (
+            <Reveal className={`academia-path ${path.featured ? "is-featured" : ""}`} delay={index * 0.06} key={path.title}>
+              <small>{path.label}</small>
+              <h3>{path.title}</h3>
+              <span className="academia-path-meta">{path.meta}</span>
+              <p>{path.text}</p>
+              <a className={`button ${path.featured ? "academia-button--clay" : "button--light"}`} href={path.href}>{path.cta}</a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="academia-who section">
+        <Reveal>
+          <span className="eyebrow">{c.whoEyebrow}</span>
+          <h2>{c.whoTitle}</h2>
+          <ul className="academia-dot-list">
+            {c.who.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </Reveal>
+        <Reveal className="academia-card" delay={0.08}>
+          <h3>{c.expectTitle}</h3>
+          <ul className="academia-dot-list academia-dot-list--small">
+            {c.expect.map(([strong, text]) => <li key={text}>{strong && <strong>{strong}</strong>}{text}</li>)}
+          </ul>
+        </Reveal>
+      </section>
+
+      <section className="academia-steps section" id="como-postular">
+        <Reveal className="academia-head">
+          <span className="eyebrow">{c.stepsEyebrow}</span>
+          <h2>{c.stepsTitle}</h2>
+          <p>{c.stepsText}</p>
+        </Reveal>
+        <ol className="academia-steps-grid">
+          {c.steps.map(([title, text, meta], index) => (
+            <Reveal className="academia-step" delay={index * 0.06} key={title}>
+              <b className={index % 2 ? "is-clay" : ""}>{index + 1}</b>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span className={index === 2 ? "is-clay" : ""}>{meta}</span>
+            </Reveal>
+          ))}
+        </ol>
+        <div className="academia-steps-cta">
+          <a className="button academia-button--deep" href="#postula">{c.stepsCta}</a>
+          <p>{c.stepsQuestion} <a href={`mailto:${academiaInfo.contactEmail}`}>{academiaInfo.contactEmail}</a></p>
+        </div>
+      </section>
+
+      <section className="academia-format section">
+        <Reveal className="academia-head">
+          <span className="eyebrow">{c.formatEyebrow}</span>
+          <h2>{c.formatTitle[0]}<em>{c.formatTitle[1]}</em></h2>
+          <p className="academia-italic">{c.formatText}</p>
+        </Reveal>
+        <div className="academia-format-grid">
+          {c.format.map(([label, title, text], index) => (
+            <Reveal className="academia-format-card" delay={index * 0.06} key={title}>
+              <small>{label}</small>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="academia-band">
+          {c.formatBand.map(([strong, text]) => <p key={strong}><strong>{strong}</strong>{text}</p>)}
+        </Reveal>
+      </section>
+
+      <section className="academia-program section">
+        <Reveal className="academia-head">
+          <span className="eyebrow">{c.programEyebrow}</span>
+          <h2><em>{c.programTitle[0]}</em>{c.programTitle[1]}</h2>
+        </Reveal>
+        <Reveal className="academia-program-list" delay={0.06}>
+          {c.program.map(([week, title, text]) => (
+            <div className="academia-program-row" key={week}>
+              <span>{week}</span>
+              <strong>{title}</strong>
+              <p>{text}</p>
+            </div>
+          ))}
+        </Reveal>
+        <p className="academia-program-note">{c.programNote}</p>
+      </section>
+
+      <section className="academia-quote section">
+        <Reveal>
+          <blockquote>{c.quote}</blockquote>
+          <p>{c.quoteText}</p>
+        </Reveal>
+      </section>
+
+      <section className="academia-get section">
+        <Reveal className="academia-head">
+          <span className="eyebrow">{c.getEyebrow}</span>
+          <h2>{c.getTitle[0]}<em>{c.getTitle[1]}</em></h2>
+          <p className="academia-italic">{c.getText}</p>
+        </Reveal>
+        <div className="academia-get-grid">
+          {c.get.map(([title, text], index) => (
+            <Reveal className="academia-card" delay={(index % 3) * 0.05} key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="academia-band academia-band--split">
+          <div>
+            <small>{c.getBandLabel}</small>
+            <h3>{c.getBandTitle}</h3>
+          </div>
+          {c.getBand.map(([strong, text]) => <p key={strong}><strong>{strong}</strong>{text}</p>)}
+        </Reveal>
+      </section>
+
+      <section className="academia-voices section">
+        <Reveal className="academia-head">
+          <span className="eyebrow">{c.voicesEyebrow}</span>
+          <h2>{c.voicesTitle}</h2>
+        </Reveal>
+        <div className="academia-voices-grid">
+          {c.voices.map(([name, text], index) => (
+            <Reveal className="academia-voice" delay={index * 0.06} key={name}>
+              <blockquote>«{text}»</blockquote>
+              <div className="academia-voice-person">
+                <span aria-hidden="true">{initials(name)}</span>
+                <div><strong>{name}</strong><small>{c.voiceRole}</small></div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <a className="academia-voices-link" href={`${localizedPath("/insights", spanish)}#podcast`}>{c.voicesPodcast} <ArrowRight size={14} /></a>
+      </section>
+
+      <section className="academia-faq section">
+        <Reveal className="academia-faq-inner">
+          <span className="eyebrow">{c.faqEyebrow}</span>
+          <h2>{c.faqTitle}</h2>
+          <div className="about-faq-list">
+            {c.faqs.map(([question, answer], index) => (
+              <details key={question} open={index === 0}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="closing-contact stewards-apply section" id="postula">
+        <div className="closing-image" aria-hidden="true" />
+        <Reveal className="closing-contact-copy">
+          <span className="eyebrow">{c.applyEyebrow}</span>
+          <h2>{c.applyTitle}</h2>
+          <p>{c.applyText}</p>
+          <div className="stewards-apply-next">
+            <ol>
+              {c.steps.map(([title, , meta], index) => <li key={title}><b>0{index + 1}</b><span><strong>{title}</strong> · {meta}</span></li>)}
+            </ol>
+          </div>
+        </Reveal>
+        <Reveal className="closing-contact-form" delay={0.1}>
+          <StewardApplicationForm />
+        </Reveal>
+      </section>
+
+      <section className="academia-cta section">
+        <Reveal>
+          <span className="eyebrow">{c.ctaEyebrow}</span>
+          <h2>{c.ctaTitle}</h2>
+          <p>{c.ctaText}</p>
+          <div className="hero-actions">
+            <a className="button academia-button--clay" href={talkHref}>{c.ctaTalk}</a>
+            <a className="button academia-button--ghost" href="#postula">{c.ctaApply}</a>
+            <a className="academia-cta-mail" href={`mailto:${academiaInfo.contactEmail}`}>{academiaInfo.contactEmail}</a>
+          </div>
         </Reveal>
       </section>
     </main>
@@ -4290,6 +4750,7 @@ function CurrentPage() {
   if (route === "/conversation" || route === "/offerings") return <ConversationPage />;
   if (route === "/about") return <AboutPage />;
   if (route === "/stewards") return <StewardsPage />;
+  if (route === "/stewards/academia") return <AcademiaPage />;
   return <HomePage />;
 }
 
