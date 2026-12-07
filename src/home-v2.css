@@ -1541,6 +1541,8 @@ label:has(> textarea[required]) > span:first-child::after,
 .academia-dot-list--small li { font-size: 14px; }
 .academia-voice blockquote { font-size: 15px; }
 .academia-program-note { font-size: 13px; }
+/* Logo COIREA Academia (versión fondo oscuro) en el hero */
+.academia-logo { display: block; width: min(460px, 100%); height: auto; margin-bottom: clamp(26px, 3vw, 40px); }
 /* "11 semanas" en una línea */
 .academia-facts-grid strong { white-space: nowrap; font-size: clamp(24px, 2.1vw, 32px); }
 /* Pestañas: nombres cortos en celular */

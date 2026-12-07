@@ -4130,7 +4130,7 @@ function academiaMailto(subject) {
 
 const academiaCopy = {
   es: {
-    heroEyebrow: "COIREA Academia · Cohorte 2",
+    heroEyebrow: `Cohorte 2 · Inicio ${academiaInfo.startEs}`,
     heroTitle: ["Formación ", "Steward", " COIREA"],
     heroText: "Aprende a acompañar organizaciones vivas en su camino SOIL · GROW · FLOURISH, con profundidad interior, marcos sistémicos y la plataforma COIREA. Aprendes aplicándolo en una organización real.",
     heroApply: "Postular a la Cohorte 2",
@@ -4240,7 +4240,7 @@ const academiaCopy = {
     applyText: "Te respondemos personalmente para agendar la conversación de resonancia.",
   },
   en: {
-    heroEyebrow: "COIREA Academy · Cohort 2",
+    heroEyebrow: `Cohort 2 · Starts ${academiaInfo.startEn}`,
     heroTitle: ["COIREA ", "Steward", " Training"],
     heroText: "Learn to accompany living organizations along their SOIL · GROW · FLOURISH path, with inner depth, systemic frameworks and the COIREA platform. You learn by applying it in a real organization.",
     heroApply: "Apply to Cohort 2",
@@ -4362,6 +4362,7 @@ function AcademiaPage() {
       <section className="academia-hero">
         <div className="academia-hero-inner">
           <Reveal className="academia-hero-copy">
+            <img className="academia-logo" src="/assets/brand/coirea-academia-oscuro.png" alt="COIREA Academia" width="460" height="123" />
             <span className="eyebrow">{c.heroEyebrow}</span>
             <h1>{c.heroTitle[0]}<em>{c.heroTitle[1]}</em>{c.heroTitle[2]}</h1>
             <p>{c.heroText}</p>
