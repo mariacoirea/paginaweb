@@ -4119,14 +4119,10 @@ const academiaInfo = {
   closeEn: "January 22, 2027",
   conversationLengthEs: "45 min",
   conversationLengthEn: "45 min",
-  contactEmail: "maria@coirea.com",
+  contactEmail: "hello@coirea.com",
   // Grupo de WhatsApp de la comunidad COIREA (botones de Comunidad y Retiro presencial).
   whatsappCommunity: "https://chat.whatsapp.com/BL4hwlx4u8iG3rOl6upSQE",
 };
-
-function academiaMailto(subject) {
-  return `mailto:${academiaInfo.contactEmail}?subject=${encodeURIComponent(subject)}`;
-}
 
 const academiaCopy = {
   es: {
@@ -4178,7 +4174,6 @@ const academiaCopy = {
       ["Comienza la formación", "Te sumas a la Cohorte 2, con acceso a la plataforma COIREA desde tu primera semana.", academiaInfo.startEs],
     ],
     stepsCta: "Quiero postular",
-    stepsQuestion: "¿Dudas antes de postular? Escríbele directo a María José:",
     formatEyebrow: "El formato",
     formatTitle: ["Tres meses de formación, ", "seis de práctica"],
     formatText: "Learning by doing: aprendes aplicando COIREA en una organización real.",
@@ -4288,7 +4283,6 @@ const academiaCopy = {
       ["Start the training", "You join Cohort 2, with access to the COIREA platform from your first week.", academiaInfo.startEn],
     ],
     stepsCta: "I want to apply",
-    stepsQuestion: "Questions before applying? Write to María José directly:",
     formatEyebrow: "The format",
     formatTitle: ["Three months of training, ", "six of practice"],
     formatText: "Learning by doing: you learn by applying COIREA in a real organization.",
@@ -4450,7 +4444,6 @@ function AcademiaPage() {
         </ol>
         <div className="academia-steps-cta">
           <a className="button academia-button--deep" href="#postula">{c.stepsCta}</a>
-          <p>{c.stepsQuestion} <a href={`mailto:${academiaInfo.contactEmail}`}>{academiaInfo.contactEmail}</a></p>
         </div>
       </section>
 
