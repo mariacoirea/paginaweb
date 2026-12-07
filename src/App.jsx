@@ -4692,18 +4692,63 @@ function Chatbox() {
   );
 }
 
+function footerSitemap(spanish) {
+  const p = (route) => localizedPath(route, spanish);
+  return [
+    ["COIREA", [
+      [spanish ? "Inicio" : "Home", p("/")],
+      [spanish ? "Cómo funciona" : "How it works", `${p("/")}#methodology`],
+      [spanish ? "Sobre COIREA" : "About COIREA", p("/about")],
+      [spanish ? "Habla con un Steward" : "Talk to a Steward", p("/conversation")],
+    ]],
+    ["Stewards", [
+      [spanish ? "La red Steward" : "The Steward network", p("/stewards")],
+      [spanish ? "COIREA Academia" : "COIREA Academy", p("/stewards/academia")],
+      [spanish ? "Consultoras aliadas" : "Partner consultancies", `${p("/stewards")}#consultoras`],
+      [spanish ? "Postular a la formación" : "Apply to the training", `${p("/stewards/academia")}#postula`],
+    ]],
+    [spanish ? "Recursos" : "Resources", [
+      [spanish ? "Blog y podcast" : "Blog & podcast", p("/insights")],
+      ["Podcast", `${p("/insights")}#podcast`],
+      [spanish ? "Eventos" : "Events", "https://luma.com/coirea"],
+      ["YouTube", "https://www.youtube.com/@coirea"],
+    ]],
+    [spanish ? "Contacto" : "Contact", [
+      ["LinkedIn", "https://cl.linkedin.com/company/coirea"],
+      ["hello@coirea.com", "mailto:hello@coirea.com"],
+    ]],
+  ];
+}
+
 function Footer() {
   const spanish = isSpanishPath();
   return (
-    <footer id="resources">
-      <BrandMark compact />
-      <p>The operating system for purpose-driven organizations.</p>
-      <div>
-        <a href={`${localizedPath("/insights", spanish)}#podcast`}>Podcast</a>
-        <a href="https://www.youtube.com/@coirea" target="_blank" rel="noreferrer">YouTube</a>
-        <a href="https://cl.linkedin.com/company/coirea" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://luma.com/coirea" target="_blank" rel="noreferrer">Events</a>
-        <a href="mailto:hello@coirea.com">hello@coirea.com</a>
+    <footer id="resources" className="site-footer">
+      <div className="site-footer-brand">
+        <BrandMark compact />
+        <p>{spanish ? "El sistema operativo de las organizaciones con propósito." : "The operating system for purpose-driven organizations."}</p>
+      </div>
+      {/* Mapa del sitio: agrega aquí nuevas páginas para que aparezcan en el pie de página. */}
+      <nav className="site-footer-map" aria-label={spanish ? "Mapa del sitio" : "Site map"}>
+        {footerSitemap(spanish).map(([title, links]) => (
+          <div key={title}>
+            <h2>{title}</h2>
+            <ul>
+              {links.map(([label, href]) => {
+                const external = /^https?:/.test(href);
+                return (
+                  <li key={label}>
+                    <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{label}</a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <div className="site-footer-bottom">
+        <span>© {new Date().getFullYear()} COIREA</span>
+        <a href={alternateLanguagePath()} hrefLang={spanish ? "en" : "es"}>{spanish ? "English" : "Español"}</a>
       </div>
     </footer>
   );
