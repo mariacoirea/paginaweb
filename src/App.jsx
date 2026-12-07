@@ -1156,7 +1156,7 @@ const spanishTextMap = {
   "Is Your Organization Ready to See Itself Clearly?": "¿Está tu organización lista para verse con claridad?",
   "COIREA is not for every organization. It is for purpose-driven organizations of 15 to 300 people that are growing, misaligned, or in a leadership transition, and are ready to look at it honestly.": "COIREA no es para todas las organizaciones. Es para organizaciones con propósito de 15 a 300 personas que están creciendo, desalineadas o en transición de liderazgo, y que están listas para mirarlo honestamente.",
   "Every organization enters with a Steward. This is not a software subscription. It is an accompanied transformation. Applications are reviewed personally.": "Cada organización entra con un Steward. Esto no es una suscripción de software. Es una transformación acompañada. Las solicitudes se revisan personalmente.",
-  "Start with fit, not pressure.": "Empieza por conocernos, sin presión.",
+  "Start with fit.": "Empieza por conocernos.",
   "COIREA is for organizations that sense something needs to shift, and are ready to look at it honestly with the right support alongside them.": "COIREA es para organizaciones que sienten que algo necesita cambiar y están listas para mirarlo honestamente con el apoyo correcto.",
   "Complete the application below. If there is a genuine fit, COIREA will reach out within 5 business days.": "Completa la solicitud abajo. Si vemos que COIREA es para tu organización, te contactaremos dentro de 5 días hábiles.",
   "Who you are": "Quién eres",
@@ -3041,7 +3041,7 @@ function ConversationPage() {
       <section className="application-section application-section--page section">
         <Reveal className="application-copy">
           <span className="eyebrow">{spanish ? "Habla con un Steward" : "Talk to a Steward"}</span>
-          <h2>Start with fit, not pressure.</h2>
+          <h2>Start with fit.</h2>
           <p>COIREA is for organizations that sense something needs to shift, and are ready to look at it honestly with the right support alongside them.</p>
           <p>Complete the application below. If there is a genuine fit, COIREA will reach out within 5 business days.</p>
         </Reveal>
@@ -3715,7 +3715,7 @@ function AboutContact() {
     <section className="about-contact section" id="conversation">
       <Reveal className="about-contact-copy">
         <span className="eyebrow">{spanish ? "Trabajar con COIREA" : "Work with COIREA"}</span>
-        <h2>{spanish ? "Empieza por conocernos, sin presión." : "Start with fit, not pressure."}</h2>
+        <h2>{spanish ? "Empieza por conocernos." : "Start by getting to know us."}</h2>
         <p>{spanish
           ? "Cada organización entra con un Steward. Las solicitudes se revisan personalmente para que la primera conversación comience con contexto, cuidado y honestidad."
           : "Every organization enters with a Steward. Applications are reviewed personally so the first conversation begins with context, care, and honesty."}</p>
@@ -4088,16 +4088,19 @@ function StewardsSubnav({ active }) {
   const stewards = localizedPath("/stewards", spanish);
   const academia = localizedPath("/stewards/academia", spanish);
   const tabs = [
-    ["red", spanish ? "La red Steward" : "The Steward network", stewards],
-    ["academia", spanish ? "Academia" : "Academy", academia],
-    ["consultoras", spanish ? "Consultoras aliadas" : "Partner consultancies", `${stewards}#consultoras`],
-    ["postular", spanish ? "Postular" : "Apply", `${academia}#postula`],
+    // [clave, nombre largo, nombre corto (celular), enlace]
+    ["red", spanish ? "La red Steward" : "The Steward network", spanish ? "La red" : "Network", stewards],
+    ["academia", spanish ? "Academia" : "Academy", spanish ? "Academia" : "Academy", academia],
+    ["consultoras", spanish ? "Consultoras aliadas" : "Partner consultancies", spanish ? "Consultoras" : "Partners", `${stewards}#consultoras`],
+    ["postular", spanish ? "Postular" : "Apply", spanish ? "Postular" : "Apply", `${academia}#postula`],
   ];
   return (
     <nav className="stewards-subnav" aria-label={spanish ? "Secciones de Stewards" : "Stewards sections"}>
       <div className="stewards-subnav-tabs">
-        {tabs.map(([key, label, href]) => (
-          <a key={key} href={href} className={active === key ? "is-active" : ""} aria-current={active === key ? "page" : undefined}>{label}</a>
+        {tabs.map(([key, label, short, href]) => (
+          <a key={key} href={href} className={active === key ? "is-active" : ""} aria-current={active === key ? "page" : undefined}>
+            <span className="tab-long">{label}</span><span className="tab-short">{short}</span>
+          </a>
         ))}
       </div>
       <a className="stewards-subnav-note" href={`${academia}#postula`}>
@@ -4554,11 +4557,6 @@ function AcademiaPage() {
           <span className="eyebrow">{c.applyEyebrow}</span>
           <h2>{c.applyTitle}</h2>
           <p>{c.applyText}</p>
-          <div className="stewards-apply-next">
-            <ol>
-              {c.steps.map(([title, , meta], index) => <li key={title}><b>0{index + 1}</b><span><strong>{title}</strong> · {meta}</span></li>)}
-            </ol>
-          </div>
         </Reveal>
         <Reveal className="closing-contact-form" delay={0.1}>
           <StewardApplicationForm />

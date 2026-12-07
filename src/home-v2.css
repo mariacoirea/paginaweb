@@ -1507,3 +1507,46 @@ label:has(> textarea[required]) > span:first-child::after,
   .academia-path.is-featured { transform: none; }
   .academia-program-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ---- Academia: ajustes de legibilidad y contraste (WCAG AA) ---- */
+.stewards-v2, .stewards-subnav { --gold-ink: #8f4e2f; --gold-light: #e4b9a2; }
+/* Etiquetas pequeñas sobre fondo claro: terracota más oscuro */
+.academia .eyebrow,
+.academia-format-card small,
+.academia-program-row span,
+.academia-step > span.is-clay,
+.academia-steps-cta p a { color: var(--gold-ink); }
+/* Etiquetas sobre verde oscuro: terracota claro */
+.academia-hero .eyebrow,
+.academia-quote .eyebrow,
+.academia-facts small,
+.academia-band small,
+.academia-band-head small,
+.academia-path.is-featured small,
+.stewards-academia-teaser small { color: var(--gold-light); }
+.academia-hero h1 em { color: var(--gold-light); }
+/* Botones terracota: fondo más profundo para texto blanco legible */
+.academia-button--clay { background: var(--gold-ink); border-color: var(--gold-ink); }
+.academia-button--clay:hover { background: #7a4127; }
+.academia-step > b.is-clay { background: var(--gold-ink); }
+/* Botón fantasma con borde visible */
+.academia-button--ghost { border-color: color-mix(in oklch, var(--paper) 72%, transparent); }
+.academia-button--ghost:hover { background: color-mix(in oklch, var(--paper) 10%, transparent); }
+/* Textos secundarios */
+.stewards-subnav-note, .academia-voice-person small { color: var(--ink); }
+.stewards-subnav-note strong { color: var(--gold-ink); }
+/* Tamaños de letra más cómodos */
+.academia-head p, .academia-dot-list li { font-size: 15px; }
+.academia-step p, .academia-program-row p, .academia-card p, .academia-format-card p, .academia-path p { font-size: 14px; }
+.academia-dot-list--small li { font-size: 14px; }
+.academia-voice blockquote { font-size: 15px; }
+.academia-program-note { font-size: 13px; }
+/* "11 semanas" en una línea */
+.academia-facts-grid strong { white-space: nowrap; font-size: clamp(24px, 2.1vw, 32px); }
+/* Pestañas: nombres cortos en celular */
+.stewards-subnav .tab-short { display: none; }
+@media (max-width: 600px) {
+  .stewards-subnav .tab-long { display: none; }
+  .stewards-subnav .tab-short { display: inline; }
+  .stewards-subnav-tabs { gap: 20px; }
+}
