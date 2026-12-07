@@ -4131,8 +4131,7 @@ const academiaCopy = {
     heroTitle: ["Formación ", "Steward", " COIREA"],
     heroText: "Aprende a acompañar organizaciones vivas en su camino SOIL · GROW · FLOURISH, con profundidad interior, marcos sistémicos y la plataforma COIREA. Aprendes aplicándolo en una organización real.",
     heroApply: "Postular a la Cohorte 2",
-    heroTalk: "Agendar conversación de resonancia",
-    talkSubject: "Conversación de resonancia · Formación Steward",
+    heroProgram: "Ver el programa",
     factsLabel: "En pocas palabras",
     facts: [["2 feb", "2027 · inicio"], ["3 meses", "de formación en vivo"], ["11 semanas", "7 bloques, un solo arco"], ["Español", "online, en vivo"]],
     factsNote: `Postulaciones abiertas hasta el ${academiaInfo.closeEs}`,
@@ -4236,19 +4235,13 @@ const academiaCopy = {
     applyEyebrow: `Cohorte 2 · Inicio ${academiaInfo.startEs}`,
     applyTitle: "Postula a la formación Steward.",
     applyText: "Te respondemos personalmente para agendar la conversación de resonancia.",
-    ctaEyebrow: `Cohorte 2 · Inicio ${academiaInfo.startEs}`,
-    ctaTitle: "¿Quieres saber más? Agenda una llamada.",
-    ctaText: "El primer paso es una conversación de resonancia.",
-    ctaTalk: "Agendar una conversación",
-    ctaApply: "Postular ahora",
   },
   en: {
     heroEyebrow: "COIREA Academy · Cohort 2",
     heroTitle: ["COIREA ", "Steward", " Training"],
     heroText: "Learn to accompany living organizations along their SOIL · GROW · FLOURISH path, with inner depth, systemic frameworks and the COIREA platform. You learn by applying it in a real organization.",
     heroApply: "Apply to Cohort 2",
-    heroTalk: "Book a resonance conversation",
-    talkSubject: "Resonance conversation · Steward training",
+    heroProgram: "See the program",
     factsLabel: "At a glance",
     facts: [["Feb 2", "2027 · start"], ["3 months", "of live training"], ["11 weeks", "7 blocks, one arc"], ["Spanish", "online, live"]],
     factsNote: `Applications open until ${academiaInfo.closeEn}`,
@@ -4352,18 +4345,12 @@ const academiaCopy = {
     applyEyebrow: `Cohort 2 · Starts ${academiaInfo.startEn}`,
     applyTitle: "Apply to the Steward training.",
     applyText: "We reply personally to schedule the resonance conversation.",
-    ctaEyebrow: `Cohort 2 · Starts ${academiaInfo.startEn}`,
-    ctaTitle: "Want to know more? Book a call.",
-    ctaText: "The first step is a resonance conversation.",
-    ctaTalk: "Book a conversation",
-    ctaApply: "Apply now",
   },
 };
 
 function AcademiaPage() {
   const spanish = isSpanishPath();
   const c = academiaCopy[spanish ? "es" : "en"];
-  const talkHref = academiaMailto(c.talkSubject);
 
   return (
     <main className="stewards-v2 academia">
@@ -4377,7 +4364,7 @@ function AcademiaPage() {
             <p>{c.heroText}</p>
             <div className="hero-actions">
               <a className="button academia-button--clay" href="#postula">{c.heroApply} <ArrowRight size={17} /></a>
-              <a className="button academia-button--ghost" href={talkHref}>{c.heroTalk}</a>
+              <a className="button academia-button--ghost" href="#programa">{c.heroProgram}</a>
             </div>
           </Reveal>
           <Reveal className="academia-facts" delay={0.1}>
@@ -4487,7 +4474,7 @@ function AcademiaPage() {
         </Reveal>
       </section>
 
-      <section className="academia-program section">
+      <section className="academia-program section" id="programa">
         <Reveal className="academia-head">
           <span className="eyebrow">{c.programEyebrow}</span>
           <h2><em>{c.programTitle[0]}</em>{c.programTitle[1]}</h2>
@@ -4578,18 +4565,6 @@ function AcademiaPage() {
         </Reveal>
       </section>
 
-      <section className="academia-cta section">
-        <Reveal>
-          <span className="eyebrow">{c.ctaEyebrow}</span>
-          <h2>{c.ctaTitle}</h2>
-          <p>{c.ctaText}</p>
-          <div className="hero-actions">
-            <a className="button academia-button--clay" href={talkHref}>{c.ctaTalk}</a>
-            <a className="button academia-button--ghost" href="#postula">{c.ctaApply}</a>
-            <a className="academia-cta-mail" href={`mailto:${academiaInfo.contactEmail}`}>{academiaInfo.contactEmail}</a>
-          </div>
-        </Reveal>
-      </section>
     </main>
   );
 }
