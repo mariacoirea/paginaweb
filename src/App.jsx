@@ -1594,6 +1594,30 @@ function ensureMeta(selector, createAttrs) {
   return node;
 }
 
+// Al llegar desde otra página con un #ancla (ej. /stewards#consultoras), la página se dibuja
+// después de que el navegador intenta hacer scroll, así que lo hacemos cuando el elemento ya existe.
+function HashScroller() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    let tries = 0;
+    let timer;
+    const go = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+        // Segundo ajuste por si imágenes o animaciones cambian la altura de arriba.
+        timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 600);
+        return;
+      }
+      if (tries++ < 40) timer = window.setTimeout(go, 100);
+    };
+    timer = window.setTimeout(go, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return null;
+}
+
 function SEOManager() {
   useEffect(() => {
     const path = getCurrentPathname();
@@ -4156,21 +4180,23 @@ const academiaCopy = {
     formatText: "Learning by doing: aprendes aplicando COIREA en una organización real.",
     format: [
       ["Meses 1 a 3", "Formación", "Una sesión teórica de 2 horas cada semana y una sesión viva de 1 hora cada 3 semanas."],
-      ["3 meses abierto", "SOIL en tu organización", "Aplicas al menos el SOIL en una organización real. Queda abierto 3 meses más para que lo completes sin costo."],
+      ["Durante la formación", "SOIL en tu organización", "Aplicas al menos el SOIL en una organización real."],
       ["3 meses después", "Comunidad de práctica", "Círculos de calibración y consulta de casos cada 2 semanas. Dejas de trabajar solo."],
     ],
+    formatBandLabel: "Capa energética",
+    formatBandTitle: "Un curso sostenido también desde el campo",
     formatBand: [
-      ["Meditación guiada · cada 2 semanas.", " Con una experta certificada en mindfulness, para sostener tu práctica interior mientras acompañas a otros."],
-      ["Sesiones vivas · cada 3 semanas.", " 1 hora en vivo. Llegamos sin agenda para ver qué está vivo."],
+      ["Meditación guiada · cada 2 semanas", "Con una experta certificada en mindfulness, para sostener tu práctica interior mientras acompañas a otros."],
+      ["Sesiones vivas · cada 3 semanas", "1 hora en vivo. Llegamos sin agenda para ver qué está vivo."],
     ],
     programEyebrow: "El programa · 7 bloques",
     programTitle: ["11 semanas", ", un solo arco"],
     program: [
       ["S1–2", "Raíces", "Por qué regeneración · sensing, leer el sistema y el eje de profundidad."],
-      ["S3–5", "El OS: journey y norte", "SOIL, OVI y onboarding · pilares Visión y Estrategia, proyectos de 90 días."],
-      ["S6", "El OS: poder y estructura", "Pilar Liderazgo: roles, gobernanza, Mapa Evolutivo y Distribución de Tareas."],
-      ["S7", "El OS: vitalidad", "Pilar Bienestar: sistemas nerviosos, ventana de tolerancia, capacidad real."],
-      ["S8", "El OS: relación", "Pilar Colaboración: confianza, acuerdos de equipo y conflicto."],
+      ["S3–5", "Marco COIREA: journey y norte", "SOIL, OVI y onboarding · pilares Visión y Estrategia, proyectos de 90 días."],
+      ["S6", "Marco COIREA: poder y estructura", "Pilar Liderazgo: roles, gobernanza, Mapa Evolutivo y Distribución de Tareas."],
+      ["S7", "Marco COIREA: vitalidad", "Pilar Bienestar: sistemas nerviosos, ventana de tolerancia, capacidad real."],
+      ["S8", "Marco COIREA: relación", "Pilar Colaboración: confianza, acuerdos de equipo y conflicto."],
       ["S9", "Resiliencia organizacional", "Profundidad: afrontar, adaptarse y transformarse frente al cambio."],
       ["S10–11", "Agentes de transición", "Ser Steward: los pilares en la práctica · cómo comunicar y ofrecer COIREA."],
     ],
@@ -4187,12 +4213,6 @@ const academiaCopy = {
       ["Clientes", "Presencia en el directorio y organizaciones que COIREA te recomienda. Estamos construyendo este sistema de forma orgánica."],
       ["Comunidad de práctica", "Círculos de calibración y consulta de casos con otros Stewards."],
       ["Comunidad COIREA", "Acceso a personas como tú y a encuentros mensuales."],
-    ],
-    getBandLabel: "Capa energética",
-    getBandTitle: "Un curso sostenido también desde el campo",
-    getBand: [
-      ["Clases de meditación", " con una experta certificada en mindfulness, cada 2 semanas."],
-      ["Sesiones vivas:", " llegamos sin agenda para ver qué está vivo, cada 3 semanas."],
     ],
     voicesEyebrow: "Lo que dicen los Stewards",
     voicesTitle: "Voces de la cohorte fundacional",
@@ -4276,21 +4296,23 @@ const academiaCopy = {
     formatText: "Learning by doing: you learn by applying COIREA in a real organization.",
     format: [
       ["Months 1 to 3", "Training", "A 2-hour theory session every week and a 1-hour live session every 3 weeks."],
-      ["Open for 3 months", "SOIL in your organization", "You apply at least SOIL in a real organization. It stays open 3 more months so you can complete it at no cost."],
+      ["During the training", "SOIL in your organization", "You apply at least SOIL in a real organization."],
       ["The 3 months after", "Community of practice", "Calibration circles and case consultation every 2 weeks. You stop working alone."],
     ],
+    formatBandLabel: "Energetic layer",
+    formatBandTitle: "A course sustained from the field as well",
     formatBand: [
-      ["Guided meditation · every 2 weeks.", " With a certified mindfulness expert, to sustain your inner practice while you accompany others."],
-      ["Live sessions · every 3 weeks.", " 1 hour live. We arrive without an agenda to see what is alive."],
+      ["Guided meditation · every 2 weeks", "With a certified mindfulness expert, to sustain your inner practice while you accompany others."],
+      ["Live sessions · every 3 weeks", "1 hour live. We arrive without an agenda to see what is alive."],
     ],
     programEyebrow: "The program · 7 blocks",
     programTitle: ["11 weeks", ", one arc"],
     program: [
       ["W1–2", "Roots", "Why regeneration · sensing, reading the system and the depth axis."],
-      ["W3–5", "The OS: journey and north", "SOIL, OVI and onboarding · Vision and Strategy pillars, 90-day projects."],
-      ["W6", "The OS: power and structure", "Leadership pillar: roles, governance, Evolutionary Map and Task Distribution."],
-      ["W7", "The OS: vitality", "Well-Being pillar: nervous systems, window of tolerance, real capacity."],
-      ["W8", "The OS: relationship", "Collaboration pillar: trust, team agreements and conflict."],
+      ["W3–5", "COIREA Framework: journey and north", "SOIL, OVI and onboarding · Vision and Strategy pillars, 90-day projects."],
+      ["W6", "COIREA Framework: power and structure", "Leadership pillar: roles, governance, Evolutionary Map and Task Distribution."],
+      ["W7", "COIREA Framework: vitality", "Well-Being pillar: nervous systems, window of tolerance, real capacity."],
+      ["W8", "COIREA Framework: relationship", "Collaboration pillar: trust, team agreements and conflict."],
       ["W9", "Organizational resilience", "Depth: facing, adapting and transforming in the face of change."],
       ["W10–11", "Transition agents", "Being a Steward: the pillars in practice · how to communicate and offer COIREA."],
     ],
@@ -4307,12 +4329,6 @@ const academiaCopy = {
       ["Clients", "A place in the directory and organizations COIREA recommends to you. We are building this system organically."],
       ["Community of practice", "Calibration circles and case consultation with other Stewards."],
       ["COIREA Community", "Access to people like you and monthly gatherings."],
-    ],
-    getBandLabel: "Energetic layer",
-    getBandTitle: "A course sustained from the field as well",
-    getBand: [
-      ["Meditation classes", " with a certified mindfulness expert, every 2 weeks."],
-      ["Live sessions:", " we arrive without an agenda to see what is alive, every 3 weeks."],
     ],
     voicesEyebrow: "What Stewards say",
     voicesTitle: "Voices from the founding cohort",
@@ -4461,6 +4477,10 @@ function AcademiaPage() {
           ))}
         </div>
         <Reveal className="academia-band">
+          <div className="academia-band-head">
+            <small>{c.formatBandLabel}</small>
+            <h3>{c.formatBandTitle}</h3>
+          </div>
           {c.formatBand.map(([strong, text]) => <p key={strong}><strong>{strong}</strong>{text}</p>)}
         </Reveal>
       </section>
@@ -4503,13 +4523,6 @@ function AcademiaPage() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="academia-band academia-band--split">
-          <div>
-            <small>{c.getBandLabel}</small>
-            <h3>{c.getBandTitle}</h3>
-          </div>
-          {c.getBand.map(([strong, text]) => <p key={strong}><strong>{strong}</strong>{text}</p>)}
-        </Reveal>
       </section>
 
       <section className="academia-voices section">
@@ -4757,6 +4770,7 @@ export function App() {
   return (
     <>
       <SEOManager />
+      <HashScroller />
       <SpanishCopyLayer />
       <Header />
       <CurrentPage />
