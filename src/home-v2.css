@@ -1469,7 +1469,7 @@ label:has(> textarea[required]) > span:first-child::after,
 .academia-voice { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: clamp(22px, 2.6vw, 32px); background: color-mix(in oklch, var(--warm) 30%, var(--paper)); border-radius: 12px; }
 .academia-voice blockquote { margin: 0; font-size: 14px; font-style: italic; line-height: 1.7; color: var(--ink); }
 .academia-voice-person { display: flex; align-items: center; gap: 12px; }
-.academia-voice-person > span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: color-mix(in oklch, var(--gold) 28%, var(--paper)); font-size: 12px; font-weight: 800; color: var(--gold); }
+.academia-voice-person img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid color-mix(in oklch, var(--gold) 45%, transparent); }
 .academia-voice-person strong { display: block; font-family: "Bodoni Moda", Georgia, serif; font-size: 17px; font-weight: 500; color: var(--deep); }
 .academia-voice-person small { font-size: 11px; color: var(--muted); }
 .academia-voices-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; font-size: 13px; font-weight: 700; color: var(--deep); border-bottom: 1px solid var(--gold); }

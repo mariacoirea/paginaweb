@@ -4088,10 +4088,10 @@ function StewardsSubnav({ active }) {
 const academiaInfo = {
   startEs: "2 de febrero de 2027",
   startEn: "February 2, 2027",
-  closeEs: "[FECHA DE CIERRE]",
-  closeEn: "[CLOSING DATE]",
-  conversationLengthEs: "[DURACIÓN]",
-  conversationLengthEn: "[LENGTH]",
+  closeEs: "22 de enero de 2027",
+  closeEn: "January 22, 2027",
+  conversationLengthEs: "45 min",
+  conversationLengthEn: "45 min",
   contactEmail: "maria@coirea.com",
 };
 
@@ -4197,8 +4197,8 @@ const academiaCopy = {
     voicesEyebrow: "Lo que dicen los Stewards",
     voicesTitle: "Voces de la cohorte fundacional",
     voices: [
-      ["Gabriela Alarcón", "La formación de Steward en COIREA ha sido una experiencia profundamente enriquecedora. Más allá de conocer y dominar una plataforma innovadora, me permitió llevar la teoría sobre regeneración y pensamiento sistémico a la práctica directa en empresas reales. Su mayor diferencial es cómo articula la inteligencia artificial, el criterio y la interpretación humana, y la inteligencia del propio sistema organizacional."],
-      ["Ivonne Zucco", "Antes de conocer COIREA, venía de una estructura tradicional de gestión de personas. La formación me abrió los ojos a una perspectiva completamente distinta: una manera más orgánica y adaptable de trabajar, en la que los recursos y la estrategia están alineados con las personas."],
+      ["Gabriela Alarcón", "/assets/stewards/gabriela-alarcon.jpg", "La formación de Steward en COIREA ha sido una experiencia profundamente enriquecedora. Más allá de conocer y dominar una plataforma innovadora, me permitió llevar la teoría sobre regeneración y pensamiento sistémico a la práctica directa en empresas reales. Su mayor diferencial es cómo articula la inteligencia artificial, el criterio y la interpretación humana, y la inteligencia del propio sistema organizacional."],
+      ["Ivonne Zucco", "/assets/stewards/ivonne-zucco.jpg", "Antes de conocer COIREA, venía de una estructura tradicional de gestión de personas. La formación me abrió los ojos a una perspectiva completamente distinta: una manera más orgánica y adaptable de trabajar, en la que los recursos y la estrategia están alineados con las personas."],
     ],
     voiceRole: "Steward · cohorte fundacional",
     voicesPodcast: "Escucha Agentes de transición, el podcast con nuestros Stewards",
@@ -4317,8 +4317,8 @@ const academiaCopy = {
     voicesEyebrow: "What Stewards say",
     voicesTitle: "Voices from the founding cohort",
     voices: [
-      ["Gabriela Alarcón", "The COIREA Steward training has been a deeply enriching experience. Beyond learning and mastering an innovative platform, it let me take the theory of regeneration and systems thinking into direct practice with real companies. Its greatest differentiator is how it brings together artificial intelligence, human judgment and interpretation, and the intelligence of the organizational system itself."],
-      ["Ivonne Zucco", "Before COIREA, I came from a traditional people-management structure. The training opened my eyes to a completely different perspective: a more organic and adaptable way of working, where resources and strategy are aligned with people."],
+      ["Gabriela Alarcón", "/assets/stewards/gabriela-alarcon.jpg", "The COIREA Steward training has been a deeply enriching experience. Beyond learning and mastering an innovative platform, it let me take the theory of regeneration and systems thinking into direct practice with real companies. Its greatest differentiator is how it brings together artificial intelligence, human judgment and interpretation, and the intelligence of the organizational system itself."],
+      ["Ivonne Zucco", "/assets/stewards/ivonne-zucco.jpg", "Before COIREA, I came from a traditional people-management structure. The training opened my eyes to a completely different perspective: a more organic and adaptable way of working, where resources and strategy are aligned with people."],
     ],
     voiceRole: "Steward · founding cohort",
     voicesPodcast: "Listen to Transition Agents, the podcast with our Stewards",
@@ -4346,7 +4346,6 @@ function AcademiaPage() {
   const spanish = isSpanishPath();
   const c = academiaCopy[spanish ? "es" : "en"];
   const talkHref = academiaMailto(c.talkSubject);
-  const initials = (name) => name.split(" ").map((part) => part[0]).join("").slice(0, 2);
 
   return (
     <main className="stewards-v2 academia">
@@ -4519,11 +4518,11 @@ function AcademiaPage() {
           <h2>{c.voicesTitle}</h2>
         </Reveal>
         <div className="academia-voices-grid">
-          {c.voices.map(([name, text], index) => (
+          {c.voices.map(([name, photo, text], index) => (
             <Reveal className="academia-voice" delay={index * 0.06} key={name}>
               <blockquote>«{text}»</blockquote>
               <div className="academia-voice-person">
-                <span aria-hidden="true">{initials(name)}</span>
+                <img src={photo} alt={name} loading="lazy" width="56" height="56" />
                 <div><strong>{name}</strong><small>{c.voiceRole}</small></div>
               </div>
             </Reveal>
