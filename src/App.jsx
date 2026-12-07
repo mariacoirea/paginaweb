@@ -4117,6 +4117,8 @@ const academiaInfo = {
   conversationLengthEs: "45 min",
   conversationLengthEn: "45 min",
   contactEmail: "maria@coirea.com",
+  // Grupo de WhatsApp de la comunidad COIREA (botones de Comunidad y Retiro presencial).
+  whatsappCommunity: "https://chat.whatsapp.com/BL4hwlx4u8iG3rOl6upSQE",
 };
 
 function academiaMailto(subject) {
@@ -4144,9 +4146,9 @@ const academiaCopy = {
     pathsTitle: "Hay un lugar para ti, estés donde estés",
     pathsText: "De la comunidad abierta a la certificación Steward. Elige lo que calza con tu momento.",
     paths: [
-      { label: "Estoy empezando", title: "Comunidad COIREA", meta: "Gratis · encuentros mensuales", text: "Contenido, charlas y workshops abiertos para explorar el marco COIREA y conocer a quienes ya lo practican.", cta: "Únete a la comunidad", href: academiaMailto("Quiero unirme a la comunidad COIREA") },
+      { label: "Estoy empezando", title: "Comunidad COIREA", meta: "Gratis · encuentros mensuales", text: "Contenido, charlas y workshops abiertos para explorar el marco COIREA y conocer a quienes ya lo practican.", cta: "Únete por WhatsApp", href: academiaInfo.whatsappCommunity, external: true },
       { label: "Quiero acompañar organizaciones", title: "Formación Steward", meta: `Cohorte 2 · desde el ${academiaInfo.startEs}`, text: "Tres meses de formación en vivo y práctica en una organización real. Marco, plataforma y proceso vivencial.", cta: "Ver cómo postular", href: "#como-postular", featured: true },
-      { label: "Quiero vivirlo en presencia", title: "Retiro presencial", meta: "Segundo semestre de 2027", text: "El trabajo interior propio y la conexión con la comunidad, fuera de la pantalla. Se inscribe aparte del curso.", cta: "Avísame cuando abra", href: academiaMailto("Avísenme cuando abra el retiro presencial COIREA") },
+      { label: "Quiero vivirlo en presencia", title: "Retiro presencial", meta: "Segundo semestre de 2027", text: "El trabajo interior propio y la conexión con la comunidad, fuera de la pantalla. Se inscribe aparte del curso.", cta: "Entérate por WhatsApp", href: academiaInfo.whatsappCommunity, external: true },
     ],
     whoEyebrow: "Para quién es la formación",
     whoTitle: "Practitioners en camino regenerativo propio",
@@ -4228,7 +4230,7 @@ const academiaCopy = {
       ["¿Necesito tener una organización para postular?", "Sí. Aplicas al menos el SOIL en una organización real durante la formación. Lo conversamos en la conversación de resonancia."],
       ["¿Cuánto tiempo a la semana requiere?", "Una sesión teórica de 2 horas cada semana, más el tiempo de práctica en tu organización. Cada 2 semanas hay meditación guiada y cada 3 semanas una sesión viva de 1 hora."],
       ["¿Cómo me certifico?", "Completas los 7 bloques y aplicas el SOIL en tu organización real. La certificación la evalúan tus pares junto a COIREA."],
-      ["¿El retiro presencial está incluido?", "No. El retiro presencial es una experiencia aparte, planificada para el segundo semestre de 2027. Puedes pedir que te avisemos cuando abra."],
+      ["¿El retiro presencial está incluido?", "No. El retiro presencial es una experiencia aparte, planificada para el segundo semestre de 2027. Súmate al grupo de WhatsApp de la comunidad para enterarte cuando abra."],
       ["¿Qué pasa si no puedo en esta cohorte?", "Postula igual o escríbenos: te avisamos cuando abra la próxima cohorte y puedes sumarte a la comunidad COIREA mientras tanto."],
     ],
     applyEyebrow: `Cohorte 2 · Inicio ${academiaInfo.startEs}`,
@@ -4260,9 +4262,9 @@ const academiaCopy = {
     pathsTitle: "There's a place for you, wherever you are",
     pathsText: "From the open community to Steward certification. Choose what fits your moment.",
     paths: [
-      { label: "I'm getting started", title: "COIREA Community", meta: "Free · monthly gatherings", text: "Open content, talks and workshops to explore the COIREA framework and meet the people who already practice it.", cta: "Join the community", href: academiaMailto("I want to join the COIREA community") },
+      { label: "I'm getting started", title: "COIREA Community", meta: "Free · monthly gatherings", text: "Open content, talks and workshops to explore the COIREA framework and meet the people who already practice it.", cta: "Join on WhatsApp", href: academiaInfo.whatsappCommunity, external: true },
       { label: "I want to accompany organizations", title: "Steward Training", meta: `Cohort 2 · from ${academiaInfo.startEn}`, text: "Three months of live training and practice in a real organization. Framework, platform and experiential process.", cta: "See how to apply", href: "#como-postular", featured: true },
-      { label: "I want to live it in person", title: "In-person retreat", meta: "Second half of 2027", text: "Your own inner work and connection with the community, away from the screen. Booked separately from the course.", cta: "Let me know when it opens", href: academiaMailto("Let me know when the COIREA retreat opens") },
+      { label: "I want to live it in person", title: "In-person retreat", meta: "Second half of 2027", text: "Your own inner work and connection with the community, away from the screen. Booked separately from the course.", cta: "Stay posted on WhatsApp", href: academiaInfo.whatsappCommunity, external: true },
     ],
     whoEyebrow: "Who the training is for",
     whoTitle: "Practitioners on their own regenerative path",
@@ -4344,7 +4346,7 @@ const academiaCopy = {
       ["Do I need an organization to apply?", "Yes. You apply at least SOIL in a real organization during the training. We talk about it in the resonance conversation."],
       ["How much time does it take each week?", "A 2-hour theory session every week, plus practice time in your organization. Every 2 weeks there is guided meditation and every 3 weeks a 1-hour live session."],
       ["How do I get certified?", "You complete the 7 blocks and apply SOIL in your real organization. Certification is assessed by your peers together with COIREA."],
-      ["Is the in-person retreat included?", "No. The in-person retreat is a separate experience, planned for the second half of 2027. You can ask us to let you know when it opens."],
+      ["Is the in-person retreat included?", "No. The in-person retreat is a separate experience, planned for the second half of 2027. Join the community WhatsApp group to hear when it opens."],
       ["What if I can't join this cohort?", "Apply anyway or write to us: we'll let you know when the next cohort opens, and you can join the COIREA community in the meantime."],
     ],
     applyEyebrow: `Cohort 2 · Starts ${academiaInfo.startEn}`,
@@ -4417,7 +4419,7 @@ function AcademiaPage() {
               <h3>{path.title}</h3>
               <span className="academia-path-meta">{path.meta}</span>
               <p>{path.text}</p>
-              <a className={`button ${path.featured ? "academia-button--clay" : "button--light"}`} href={path.href}>{path.cta}</a>
+              <a className={`button ${path.featured ? "academia-button--clay" : "button--light"}`} href={path.href} {...(path.external ? { target: "_blank", rel: "noreferrer" } : {})}>{path.cta}</a>
             </Reveal>
           ))}
         </div>
